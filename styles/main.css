@@ -4,20 +4,6 @@
   box-sizing: border-box;
 }
 
-@keyframes header-animation {
-  0% {
-    background-position: 0 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0 50%;
-  }
-}
-
 html {
   font-family: system-ui, sans-serif;
   font-size: 20px;
@@ -50,7 +36,6 @@ header {
     rgb(238 42 123 / 70%)
   );
   background-size: 200% 200%;
-  animation: header-animation 5s ease infinite;
   padding-block: 10px 80px;
   border-radius: 0 0 20px 20px;
 
@@ -78,8 +63,28 @@ header {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes header-animation {
+    0% {
+      background-position: 0 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0 50%;
+    }
+  }
+
+  header {
+    animation: header-animation 5s ease infinite;
+  }
+}
+
 .posts {
-  --max-width: 50vw;
+  --max-width: 40vw;
   --margin-left-right: auto;
 
   margin: -105px var(--margin-left-right) 0;
@@ -95,8 +100,14 @@ header {
   }
 
   .post-item {
+    text-wrap: balance;
+
     &:not(:last-child) {
       margin-bottom: 80px;
+    }
+
+    a:has(.header) {
+      text-decoration: none;
     }
 
     .header {
@@ -134,12 +145,6 @@ time {
   text-decoration: none;
   color: inherit;
   margin: 30px 0 0 40px;
-}
-
-@media (prefers-reduced-motion) {
-  header {
-    animation: none;
-  }
 }
 
 @media screen and (width <= 400px) {
