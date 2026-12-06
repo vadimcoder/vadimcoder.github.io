@@ -18,13 +18,9 @@ html {
 
 body {
   margin: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 10px,
-    #f8f8f8 10px,
-    #f8f8f8 20px
-  );
+  background-image: radial-gradient(rgb(255 201 130) 12%, rgb(255 240 220) 12%);
+  background-size: 20px 20px;
+  background-repeat: repeat;
 }
 
 header {
