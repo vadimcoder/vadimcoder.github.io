@@ -8,7 +8,8 @@
   color-scheme: light dark;
 
   --color-light-100: #e4e4e7;
-  --color-black-200: #27272a;
+  --color-black-100: #2d2d32;
+  --color-black-200: #1c1c1c;
   --color-gray-300: #8b8b8b;
 }
 
@@ -26,8 +27,9 @@ html {
 
 body {
   margin: 0;
+  background-color: light-dark(white, var(--color-black-200));
   background-image: radial-gradient(
-    light-dark(var(--color-light-100), var(--color-black-200)),
+    light-dark(var(--color-light-100), var(--color-black-100)),
     1px,
     transparent 1px
   );
