@@ -4,19 +4,45 @@
   box-sizing: border-box;
 }
 
-:root {
-  color-scheme: light dark;
+@property --p {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
 
-  --color-light-100: #e4e4e7;
-  --color-black-100: #2d2d32;
-  --color-black-200: #1c1c1c;
-  --color-gray-300: #8b8b8b;
+@property --n {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+
+@property --l {
+  syntax: "<length>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  color-scheme: dark;
+
+  --color-light-100: rgb(228 228 231);
+  --color-black-100: rgb(45 45 50);
+  --color-black-200: rgb(34 34 34);
+  --color-gray-300: rgb(139 139 139);
+  --color-blue-500: rgb(171 171 245);
 }
 
 html {
   font-family: system-ui, sans-serif;
   font-size: 20px;
   line-height: 1.5;
+  scrollbar-color: var(--color-blue-500) var(--color-black-100);
 }
 
 @supports (font-size: clamp(0px, 0vw, 0px)) {
@@ -27,9 +53,9 @@ html {
 
 body {
   margin: 0;
-  background-color: light-dark(white, var(--color-black-200));
+  background-color: black;
   background-image: radial-gradient(
-    light-dark(var(--color-light-100), var(--color-black-100)),
+    var(--color-black-100),
     1px,
     transparent 1px
   );
@@ -47,6 +73,7 @@ header {
   background-size: 200% 200%;
   padding-block: 10px 80px;
   border-radius: 0 0 20px 20px;
+  corner-shape: bevel;
 
   .avatar {
     width: 200px;
@@ -93,7 +120,7 @@ header {
 }
 
 .posts {
-  --max-width: 40vw;
+  --max-width: 900px;
   --margin-left-right: auto;
 
   margin: -105px var(--margin-left-right) 0;
@@ -110,6 +137,9 @@ header {
 
   .post-item {
     text-wrap: balance;
+    background-color: var(--color-black-200);
+    padding: 40px;
+    box-shadow: 5px 5px 40px -10px rgb(171 171 245);
 
     &:not(:last-child) {
       margin-bottom: 80px;
@@ -126,6 +156,29 @@ header {
     .description-link {
       color: inherit;
       text-decoration: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post-item {
+      transition-property: background-color, box-shadow, --p, --n, --l, --a;
+      transition-duration: 0.3s;
+      transition-timing-function: ease;
+      border-image-source: linear-gradient(
+        -45deg,
+        var(--color-gray-300) var(--p),
+        transparent 0%
+      );
+      border-image-width: 5px;
+      border-image-slice: 1;
+
+      &:hover {
+        background-color: var(--color-black-100);
+
+        --p: 100%;
+
+        box-shadow: 0 0 20px 0 var(--color-blue-500);
+      }
     }
   }
 }
