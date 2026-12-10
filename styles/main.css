@@ -4,6 +4,14 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light dark;
+
+  --color-light-100: #e4e4e7;
+  --color-black-200: #27272a;
+  --color-gray-300: #8b8b8b;
+}
+
 html {
   font-family: system-ui, sans-serif;
   font-size: 20px;
@@ -18,9 +26,12 @@ html {
 
 body {
   margin: 0;
-  background-image: radial-gradient(rgb(255 201 130) 12%, rgb(255 240 220) 12%);
-  background-size: 20px 20px;
-  background-repeat: repeat;
+  background-image: radial-gradient(
+    light-dark(var(--color-light-100), var(--color-black-200)),
+    1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
 }
 
 header {
@@ -131,7 +142,7 @@ header {
 }
 
 time {
-  color: #8b8b8b;
+  color: var(--color-gray-300);
   font-size: 80%;
 }
 
